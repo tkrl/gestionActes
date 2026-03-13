@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Registration</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        .form-group { margin: 10px 0; }
+        input, select, button { padding: 8px; width: 300px; }
+        button { background: #007bff; color: white; cursor: pointer; border: none; }
+        .result { margin-top: 20px; padding: 10px; border: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+    <h1>Test Registration Centre de Santé</h1>
+    <form id="testForm">
+        <div class="form-group">
+            <label>Nom:</label>
+            <input type="text" name="nom" value="Test Centre" required>
+        </div>
+        <div class="form-group">
+            <label>Type:</label>
+            <select name="type" required>
+                <option value="hopital_general">Hôpital Général</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Code Agrément:</label>
+            <input type="text" name="code_agrement" value="TEST-12345" required>
+        </div>
+        <div class="form-group">
+            <label>Directeur:</label>
+            <input type="text" name="directeur" value="Dr Test" required>
+        </div>
+        <div class="form-group">
+            <label>Région:</label>
+            <input type="text" name="region" value="Centre" required>
+        </div>
+        <div class="form-group">
+            <label>Département:</label>
+            <input type="text" name="departement" value="Yaoundé" required>
+        </div>
+        <div class="form-group">
+            <label>Ville:</label>
+            <input type="text" name="ville" value="Yaoundé" required>
+        </div>
+        <div class="form-group">
+            <label>Commune:</label>
+            <input type="text" name="commune" value="Test" required>
+        </div>
+        <div class="form-group">
+            <label>Quartier:</label>
+            <input type="text" name="quartier" value="Test" required>
+        </div>
+        <div class="form-group">
+            <label>Email:</label>
+            <input type="email" name="email" value="testcentre@test.cm" required>
+        </div>
+        <div class="form-group">
+            <label>Téléphone:</label>
+            <input type="tel" name="telephone" value="+237699999999" required>
+        </div>
+        <div class="form-group">
+            <label>Mot de passe:</label>
+            <input type="password" name="password" value="password123" required>
+        </div>
+        <div class="form-group">
+            <label>Confirmation:</label>
+            <input type="password" name="password_confirmation" value="password123" required>
+        </div>
+        <button type="submit">Tester Registration</button>
+    </form>
+    <div class="result" id="result" style="display: none;"></div>
+
+    <script>
+        document.getElementById('testForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = new URLSearchParams(formData);
+            
+            fetch('/centre-sante/register', {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '',
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'Accept': 'application/json'
+                },
+                body: data
+            })
+            .then(response => {
+                console.log('Status:', response.status);
+                return response.text().then(text => ({ status: response.status, text }));
+            })
+            .then(({ status, text }) => {
+                const resultDiv = document.getElementById('result');
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = `<strong>Status:</strong> ${status}<br><pre>${text}</pre>`;
+            })
+            .catch(error => {
+                document.getElementById('result').style.display = 'block';
+                document.getElementById('result').innerHTML = `<strong>Error:</strong> ${error}`;
+            });
+        });
+    </script>
+</body>
+</html>

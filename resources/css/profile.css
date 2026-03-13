@@ -1,0 +1,61 @@
+/* ── Sky Blue Theme for MonActe.cm – Profile ── */
+:root {
+  --primary: #0ea5e9; --primary-dark: #0284c7; --primary-600: #0369a1; --primary-800: #075985;
+  --bg-light: #f0f9ff; --bg-dark: #0c1929; --card-dark: #132337;
+  --border-light: #bae6fd; --border-dark: #1e3a5f;
+  --text-main: #0c4a6e; --text-secondary: #64748b;
+}
+.dark { --bg-light: #0c1929; --text-main: #e0f2fe; --text-secondary: #7dd3fc; }
+
+body { background: var(--bg-light); color: var(--text-main); font-family: 'Public Sans', 'Noto Sans', sans-serif; }
+.bg-background-light { background: var(--bg-light); }
+.dark .bg-background-dark, .dark body { background: var(--bg-dark); }
+.text-text-main { color: var(--text-main); }
+.text-text-secondary { color: var(--text-secondary); }
+
+/* Header gradient */
+header, .bg-gradient-to-r.from-primary { background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 60%, #075985 100%) !important; }
+header a:hover { text-shadow: 0 0 12px rgba(186,230,253,.5); }
+
+/* Hero banner */
+.from-primary.to-primary-600 { background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 50%, #0284c7 100%) !important; }
+.dark .dark\:from-primary-600 { background: linear-gradient(135deg, #0369a1 0%, #075985 100%) !important; }
+
+/* Cards */
+.bg-white.dark\:bg-card-dark { border-color: var(--border-light); transition: box-shadow .3s ease; }
+.bg-white.dark\:bg-card-dark:hover { box-shadow: 0 8px 40px rgba(14,165,233,.12); }
+.dark .dark\:bg-card-dark { background: var(--card-dark); border-color: var(--border-dark); }
+
+/* Inputs */
+input[type="text"], input[type="email"], input[type="password"] {
+  border-color: var(--border-light); font-size: 16px; transition: border-color .2s, box-shadow .2s;
+}
+input:focus { border-color: var(--primary) !important; box-shadow: 0 0 0 3px rgba(14,165,233,.2) !important; }
+.dark input { background: var(--bg-dark); border-color: var(--border-dark); color: #e0f2fe; }
+
+/* Buttons */
+.bg-primary { background: var(--primary) !important; }
+.bg-primary:hover, .hover\:bg-primary-dark:hover { background: var(--primary-dark) !important; transform: translateY(-1px); box-shadow: 0 6px 24px rgba(14,165,233,.35); }
+button, a[class*="rounded-xl"] { transition: all .25s ease; }
+
+/* Avatar area */
+#avatarPreview { background: linear-gradient(135deg, #38bdf8, #0284c7) !important; border-color: rgba(14,165,233,.25) !important; }
+
+/* Material icons color */
+.text-primary { color: var(--primary) !important; }
+
+/* Alerts */
+.border-green-200 { border-color: #86efac !important; }
+.border-red-200 { border-color: #fca5a5 !important; }
+
+/* Footer */
+footer { background: var(--bg-light); }
+.dark footer { background: var(--bg-dark); border-color: var(--border-dark); }
+
+/* Smooth page entrance */
+main { animation: fadeSlide .5s ease both; }
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 99px; }

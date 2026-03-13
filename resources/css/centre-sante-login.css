@@ -1,0 +1,691 @@
+/* Centre Santé Login CSS */
+/* Emplacement: resources/css/centre-sante-login.css */
+
+:root {
+    --cs-primary: #135bec;
+    --cs-primary-dark: #0f4fd1;
+    --cs-bg: #f6f6f8;
+    --cs-bg-dark: #101622;
+    --cs-text: #3a4452;
+    --cs-border: #e0e0e6;
+    --cs-success: #28a745;
+    --cs-danger: #dc3545;
+    --cs-warning: #ffc107;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, var(--cs-bg) 0%, #f0f0f4 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--cs-text);
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+
+header {
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header .logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+header .logo-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--cs-primary);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+}
+
+header h1 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--cs-primary);
+    margin: 0;
+}
+
+header a {
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+header a:hover {
+    color: var(--cs-primary-dark);
+}
+
+/* ============================================
+   MAIN CONTENT
+   ============================================ */
+
+main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 450px;
+}
+
+/* ============================================
+   CARD & FORM
+   ============================================ */
+
+.card {
+    background: white;
+    border: 1px solid var(--cs-border);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    border-color: var(--cs-primary);
+}
+
+.card-body {
+    padding: 40px;
+}
+
+.form-header {
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.form-header h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--cs-bg-dark);
+    margin-bottom: 8px;
+}
+
+.form-header p {
+    font-size: 14px;
+    color: #999;
+    margin: 0;
+}
+
+/* ============================================
+   FORM GROUPS & INPUTS
+   ============================================ */
+
+.form-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cs-text);
+    margin-bottom: 8px;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-group .input-group-text {
+    background: var(--cs-bg);
+    border: 1px solid var(--cs-border);
+    border-right: none;
+    padding: 12px 14px;
+    color: #999;
+    font-size: 16px;
+}
+
+.input-group .form-control {
+    flex: 1;
+    border: 1px solid var(--cs-border);
+    border-left: none;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.input-group .form-control:focus {
+    outline: none;
+    border-color: var(--cs-primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(19, 91, 236, 0.1);
+}
+
+.input-group .form-control.is-invalid {
+    border-color: var(--cs-danger);
+}
+
+.input-group .form-control.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+}
+
+.input-group .btn {
+    border: 1px solid var(--cs-border);
+    background: var(--cs-bg);
+    padding: 12px 14px;
+    color: #999;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-left: none;
+}
+
+.input-group .btn:hover {
+    background: #f0f0f0;
+    color: var(--cs-primary);
+}
+
+.input-group .btn:active {
+    transform: scale(0.95);
+}
+
+.input-group .btn.toggled {
+    animation: toggle-pulse 0.15s ease;
+}
+
+@keyframes toggle-pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* ============================================
+   VALIDATION MESSAGES
+   ============================================ */
+
+.invalid-feedback {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--cs-danger);
+    animation: shake 0.3s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+}
+
+.valid-feedback {
+    display: none;
+}
+
+/* ============================================
+   REMEMBER ME CHECKBOX
+   ============================================ */
+
+.form-check {
+    margin-bottom: 24px;
+}
+
+.form-check-input {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    cursor: pointer;
+    accent-color: var(--cs-primary);
+    transition: all 0.2s ease;
+}
+
+.form-check-input:hover {
+    transform: scale(1.1);
+}
+
+.form-check-label {
+    margin-left: 8px;
+    font-size: 13px;
+    color: var(--cs-text);
+    cursor: pointer;
+    user-select: none;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+
+.btn-primary {
+    background: var(--cs-primary);
+    border: none;
+    color: white;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(19, 91, 236, 0.25);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--cs-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(19, 91, 236, 0.35);
+}
+
+.btn-primary:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn-primary:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.btn-link {
+    background: none;
+    border: none;
+    color: var(--cs-primary);
+    padding: 0;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.btn-link:hover {
+    color: var(--cs-primary-dark);
+    text-decoration: underline;
+}
+
+/* ============================================
+   CARD FOOTER
+   ============================================ */
+
+.card-footer {
+    background: var(--cs-bg);
+    border-top: 1px solid var(--cs-border);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.card-footer a {
+    font-size: 13px;
+    color: #999;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.card-footer a:hover {
+    color: var(--cs-primary);
+}
+
+/* ============================================
+   ALERTS
+   ============================================ */
+
+.alert {
+    border-radius: 8px;
+    border: none;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    animation: slide-down 0.3s ease-out;
+}
+
+@keyframes slide-down {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.alert-danger {
+    background: #fee;
+    color: var(--cs-danger);
+    border-left: 4px solid var(--cs-danger);
+}
+
+.alert-success {
+    background: #efe;
+    color: var(--cs-success);
+    border-left: 4px solid var(--cs-success);
+}
+
+.alert-warning {
+    background: #ffeaa7;
+    color: #856404;
+    border-left: 4px solid var(--cs-warning);
+}
+
+.alert-info {
+    background: #d1ecf1;
+    color: #0c5460;
+    border-left: 4px solid var(--cs-primary);
+}
+
+/* ============================================
+   TOAST CONTAINER
+   ============================================ */
+
+#toastContainer {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    max-width: 400px;
+}
+
+.toast {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    animation: toast-in 0.3s ease-out;
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateX(400px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.toast.hide {
+    animation: toast-out 0.3s ease-in;
+}
+
+@keyframes toast-out {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(400px);
+    }
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+footer {
+    background: white;
+    border-top: 1px solid var(--cs-border);
+    padding: 20px;
+    text-align: center;
+    font-size: 12px;
+    color: #999;
+}
+
+footer a {
+    color: var(--cs-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+footer a:hover {
+    color: var(--cs-primary-dark);
+}
+
+/* ============================================
+   SPINNER
+   ============================================ */
+
+.spinner-border {
+    color: white;
+}
+
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 576px) {
+    main {
+        padding: 20px 16px;
+    }
+
+    .card-body {
+        padding: 24px;
+    }
+
+    .form-header h2 {
+        font-size: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    .card-footer {
+        flex-direction: column;
+        padding: 16px 24px;
+        gap: 12px;
+    }
+
+    .card-footer a,
+    .btn-primary {
+        width: 100%;
+        justify-content: center;
+    }
+
+    #toastContainer {
+        max-width: calc(100% - 40px);
+        left: 20px;
+        right: 20px;
+    }
+}
+
+/* ============================================
+   FOCUS STATES & ACCESSIBILITY
+   ============================================ */
+
+.form-control:focus,
+.form-check-input:focus,
+.btn:focus {
+    outline: 2px solid var(--cs-primary);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+.login-container {
+    animation: container-fade-in 0.4s ease-out;
+}
+
+@keyframes container-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-group {
+    animation: group-fade-in 0.5s ease-out forwards;
+    opacity: 0;
+}
+
+.form-group:nth-child(1) { animation-delay: 0.1s; }
+.form-group:nth-child(2) { animation-delay: 0.2s; }
+.form-group:nth-child(3) { animation-delay: 0.3s; }
+.form-group:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes group-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   DARK MODE (optionnel)
+   ============================================ */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --cs-bg: #1a1f2e;
+        --cs-text: #e0e0e6;
+        --cs-border: #2a3040;
+    }
+
+    body {
+        background: linear-gradient(135deg, #0f1419 0%, #1a1f2e 100%);
+    }
+
+    .card {
+        background: #1a1f2e;
+        border-color: var(--cs-border);
+    }
+
+    .input-group .input-group-text,
+    .input-group .btn {
+        background: #252d3d;
+        border-color: var(--cs-border);
+        color: #999;
+    }
+
+    .input-group .form-control {
+        background: #1a1f2e;
+        border-color: var(--cs-border);
+        color: var(--cs-text);
+    }
+
+    .form-check-label,
+    .form-header p {
+        color: #999;
+    }
+
+    .card-footer {
+        background: #252d3d;
+    }
+
+    footer {
+        background: #1a1f2e;
+        border-color: var(--cs-border);
+    }
+}
+
+/* ============================================
+   PRINT
+   ============================================ */
+
+@media print {
+    header, footer {
+        display: none;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+}
+
+.btn-primary {
+    background: var(--cs-primary);
+    border-color: var(--cs-primary);
+    box-shadow: 0 4px 14px rgba(19, 91, 236, 0.25);
+}
+
+.btn-primary:hover {
+    background: #0f4fd1;
+    border-color: #0f4fd1;
+    transform: translateY(-1px);
+}
+
+.input-group-lg .form-control {
+    min-height: 52px;
+    font-size: 1rem;
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: var(--cs-bg-dark);
+        color: #fff;
+    }
+
+    .bg-white,
+    .card,
+    .form-control,
+    .input-group-text {
+        background: #1a2130 !important;
+        color: #fff !important;
+        border-color: #2a3447 !important;
+    }
+
+    .text-dark {
+        color: #fff !important;
+    }
+
+    .info-panel {
+        background: rgba(19, 91, 236, 0.1);
+    }
+
+    .form-control::placeholder {
+        color: #6c757d;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .info-panel {
+        border-right: none !important;
+        border-bottom: 1px solid #e7ebf3;
+    }
+}

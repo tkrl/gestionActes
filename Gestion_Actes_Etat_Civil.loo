@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project version="2.0">
+  <name>Gestion_Actes_Etat_Civil</name>
+  <author>PRINCESSE - Monacte Project</author>
+  <description>Système de gestion des actes d'état civil et des demandes</description>
+  <date>2026-02-28</date>
+  
+  <!-- ================================ -->
+  <!-- TABLES / ENTITÉS (MCD)          -->
+  <!-- ================================ -->
+  
+  <DataBase>
+    <!-- TABLE 1: UTILISATEURS -->
+    <Entity name="UTILISATEURS" x="100" y="50">
+      <Key>id</Key>
+      <Attribute name="id" type="INTEGER" key="true" length="20" nullable="false" autoincrement="true"/>
+      <Attribute name="nom" type="VARCHAR" key="false" length="120" nullable="false"/>
+      <Attribute name="prenom" type="VARCHAR" key="false" length="120" nullable="false"/>
+      <Attribute name="username" type="VARCHAR" key="false" length="255" nullable="true" unique="true"/>
+      <Attribute name="email" type="VARCHAR" key="false" length="255" nullable="false" unique="true"/>
+      <Attribute name="email_verified_at" type="TIMESTAMP" key="false" nullable="true"/>
+      <Attribute name="telephone" type="VARCHAR" key="false" length="40" nullable="true"/>
+      <Attribute name="adresse" type="VARCHAR" key="false" length="190" nullable="true"/>
+      <Attribute name="avatar_path" type="VARCHAR" key="false" length="255" nullable="true"/>
+      <Attribute name="password" type="VARCHAR" key="false" length="255" nullable="false"/>
+      <Attribute name="role" type="ENUM" key="false" nullable="false" default="'citoyen'"/>
+      <Attribute name="is_blocked" type="TINYINT" key="false" length="1" nullable="false" default="0"/>
+      <Attribute name="remember_token" type="VARCHAR" key="false" length="100" nullable="true"/>
+      <Attribute name="created_at" type="TIMESTAMP" key="false" nullable="false"/>
+      <Attribute name="updated_at" type="TIMESTAMP" key="false" nullable="false"/>
+    </Entity>
+
+    <!-- TABLE 2: SESSIONS -->
+    <Entity name="SESSIONS" x="400" y="50">
+      <Key>id</Key>
+      <Attribute name="id" type="VARCHAR" key="true" length="255" nullable="false"/>
+      <Attribute name="user_id" type="INTEGER" key="false" length="20" nullable="true"/>
+      <Attribute name="ip_address" type="VARCHAR" key="false" length="45" nullable="true"/>
+      <Attribute name="user_agent" type="TEXT" key="false" nullable="true"/>
+      <Attribute name="payload" type="LONGTEXT" key="false" nullable="false"/>
+      <Attribute name="last_activity" type="INTEGER" key="false" length="11" nullable="false"/>
+    </Entity>
+
+    <!-- TABLE 3: CENTRES -->
+    <Entity name="CENTRES" x="100" y="300">
+      <Key>id</Key>
+      <Attribute name="id" type="INTEGER" key="true" length="20" nullable="false" autoincrement="true"/>
+      <Attribute name="user_id" type="INTEGER" key="false" length="20" nullable="true"/>
+      <Attribute name="center_code" type="VARCHAR" key="false" length="30" nullable="false" unique="true"/>
+      <Attribute name="center_name" type="VARCHAR" key="false" length="255" nullable="true"/>
+      <Attribute name="nom" type="VARCHAR" key="false" length="255" nullable="true"/>
+      <Attribute name="center_type" type="VARCHAR" key="false" length="30" nullable="true"/>
+      <Attribute name="townhall_name" type="VARCHAR" key="false" length="255" nullable="true"/>
+      <Attribute name="office_name" type="VARCHAR" key="false" length="255" nullable="true"/>
+      <Attribute name="municipality" type="VARCHAR" key="false" length="120" nullable="true"/>
+      <Attribute name="commune" type="VARCHAR" key="false" length="120" nullable="true"/>
+      <Attribute name="region" type="VARCHAR" key="false" length="120" nullable="true"/>
+      <Attribute name="department" type="VARCHAR" key="false" length="120" nullable="true"/>
+      <Attribute name="departement" type="VARCHAR" key="false" length="120" nullable="true"/>
+      <Attribute name="city" type="VARCHAR" key="false" length="120" nullable="true"/>
+      <Attribute name="locality" type="VARCHAR" key="false" length="120" nullable="true"/>
+      <Attribute name="neighborhood" type="VARCHAR" key="false" length="120" nullable="true"/>
+      <Attribute name="address" type="VARCHAR" key="false" length="190" nullable="true"/>
+      <Attribute name="approval_number" type="VARCHAR" key="false" length="100" nullable="true"/>
+      <Attribute name="phone" type="VARCHAR" key="false" length="40" nullable="true"/>
+      <Attribute name="username" type="VARCHAR" key="false" length="255" nullable="true" unique="true"/>
+      <Attribute name="password" type="VARCHAR" key="false" length="255" nullable="true"/>
+      <Attribute name="agent_role" type="VARCHAR" key="false" length="50" nullable="true"/>
+      <Attribute name="primary_center_id" type="INTEGER" key="false" length="20" nullable="true"/>
+      <Attribute name="status" type="VARCHAR" key="false" length="30" nullable="false" default="'actif'"/>
+      <Attribute name="is_active" type="TINYINT" key="false" length="1" nullable="false" default="1"/>
+      <Attribute name="created_at" type="TIMESTAMP" key="false" nullable="false"/>
+      <Attribute name="updated_at" type="TIMESTAMP" key="false" nullable="false"/>
+      <Attribute name="deleted_at" type="TIMESTAMP" key="false" nullable="true"/>
+    </Entity>
+
+    <!-- TABLE 4: ACTES -->
+    <Entity name="ACTES" x="400" y="300">
+      <Key>id</Key>
+      <Attribute name="id" type="INTEGER" key="true" length="20" nullable="false" autoincrement="true"/>
+      <Attribute name="centre_id" type="INTEGER" key="false" length="20" nullable="false"/>
+      <Attribute name="numero_acte" type="VARCHAR" key="false" length="255" nullable="false" unique="true"/>
+      <Attribute name="type_acte" type="VARCHAR" key="false" length="50" nullable="false" default="'naissance'"/>
+      <Attribute name="date_naissance" type="DATE" key="false" nullable="false"/>
+      <Attribute name="lieu_naissance" type="VARCHAR" key="false" length="255" nullable="false"/>
+      <Attribute name="nom_enfant" type="VARCHAR" key="false" length="120" nullable="false"/>
+      <Attribute name="prenom_enfant" type="VARCHAR" key="false" length="120" nullable="false"/>
+      <Attribute name="sexe" type="ENUM" key="false" nullable="false"/>
+      <Attribute name="nom_pere" type="VARCHAR" key="false" length="120" nullable="true"/>
+      <Attribute name="prenom_pere" type="VARCHAR" key="false" length="120" nullable="true"/>
+      <Attribute name="nom_mere" type="VARCHAR" key="false" length="120" nullable="false"/>
+      <Attribute name="prenom_mere" type="VARCHAR" key="false" length="120" nullable="false"/>
+      <Attribute name="date_declaration" type="DATE" key="false" nullable="false"/>
+      <Attribute name="status" type="VARCHAR" key="false" length="30" nullable="false" default="'en_attente'"/>
+      <Attribute name="fichier_num" type="VARCHAR" key="false" length="255" nullable="true"/>
+      <Attribute name="created_at" type="TIMESTAMP" key="false" nullable="false"/>
+      <Attribute name="updated_at" type="TIMESTAMP" key="false" nullable="false"/>
+    </Entity>
+
+    <!-- TABLE 5: DEMANDES -->
+    <Entity name="DEMANDES" x="700" y="300">
+      <Key>id</Key>
+      <Attribute name="id" type="INTEGER" key="true" length="20" nullable="false" autoincrement="true"/>
+      <Attribute name="user_id" type="INTEGER" key="false" length="20" nullable="false"/>
+      <Attribute name="centre_id" type="INTEGER" key="false" length="20" nullable="true"/>
+      <Attribute name="acte_id" type="INTEGER" key="false" length="20" nullable="true"/>
+      <Attribute name="reference" type="VARCHAR" key="false" length="40" nullable="false" unique="true"/>
+      <Attribute name="tracking_number" type="VARCHAR" key="false" length="40" nullable="false" unique="true"/>
+      <Attribute name="type" type="VARCHAR" key="false" length="30" nullable="false"/>
+      <Attribute name="status" type="VARCHAR" key="false" length="30" nullable="false" default="'en_attente'"/>
+      <Attribute name="details" type="JSON" key="false" nullable="true"/>
+      <Attribute name="documents" type="JSON" key="false" nullable="true"/>
+      <Attribute name="payload" type="JSON" key="false" nullable="true"/>
+      <Attribute name="required_documents" type="JSON" key="false" nullable="true"/>
+      <Attribute name="uploaded_documents_path" type="VARCHAR" key="false" length="255" nullable="true"/>
+      <Attribute name="extra_documents_path" type="VARCHAR" key="false" length="255" nullable="true"/>
+      <Attribute name="missing_documents" type="JSON" key="false" nullable="true"/>
+      <Attribute name="rejection_reason" type="TEXT" key="false" nullable="true"/>
+      <Attribute name="validated_at" type="TIMESTAMP" key="false" nullable="true"/>
+      <Attribute name="available_at" type="TIMESTAMP" key="false" nullable="true"/>
+      <Attribute name="created_at" type="TIMESTAMP" key="false" nullable="false"/>
+      <Attribute name="updated_at" type="TIMESTAMP" key="false" nullable="false"/>
+    </Entity>
+
+    <!-- TABLE 6: LOG_ACTIVITIES -->
+    <Entity name="LOG_ACTIVITIES" x="100" y="550">
+      <Key>id</Key>
+      <Attribute name="id" type="INTEGER" key="true" length="20" nullable="false" autoincrement="true"/>
+      <Attribute name="user_id" type="INTEGER" key="false" length="20" nullable="true"/>
+      <Attribute name="action" type="VARCHAR" key="false" length="255" nullable="false"/>
+      <Attribute name="description" type="TEXT" key="false" nullable="true"/>
+      <Attribute name="ip_address" type="VARCHAR" key="false" length="45" nullable="true"/>
+      <Attribute name="user_agent" type="TEXT" key="false" nullable="true"/>
+      <Attribute name="metadata" type="JSON" key="false" nullable="true"/>
+      <Attribute name="created_at" type="TIMESTAMP" key="false" nullable="false"/>
+      <Attribute name="updated_at" type="TIMESTAMP" key="false" nullable="false"/>
+    </Entity>
+
+    <!-- TABLE 7: SECURITY_ALERTS -->
+    <Entity name="SECURITY_ALERTS" x="400" y="550">
+      <Key>id</Key>
+      <Attribute name="id" type="INTEGER" key="true" length="20" nullable="false" autoincrement="true"/>
+      <Attribute name="user_id" type="INTEGER" key="false" length="20" nullable="true"/>
+      <Attribute name="type" type="VARCHAR" key="false" length="255" nullable="false"/>
+      <Attribute name="message" type="TEXT" key="false" nullable="false"/>
+      <Attribute name="severity" type="VARCHAR" key="false" length="20" nullable="false" default="'medium'"/>
+      <Attribute name="ip_address" type="VARCHAR" key="false" length="45" nullable="true"/>
+      <Attribute name="resolved_at" type="TIMESTAMP" key="false" nullable="true"/>
+      <Attribute name="metadata" type="JSON" key="false" nullable="true"/>
+      <Attribute name="created_at" type="TIMESTAMP" key="false" nullable="false"/>
+      <Attribute name="updated_at" type="TIMESTAMP" key="false" nullable="false"/>
+    </Entity>
+
+    <!-- TABLE 8: CENTRE_SANTES -->
+    <Entity name="CENTRE_SANTES" x="700" y="550">
+      <Key>id</Key>
+      <Attribute name="id" type="INTEGER" key="true" length="20" nullable="false" autoincrement="true"/>
+      <Attribute name="user_id" type="INTEGER" key="false" length="20" nullable="true"/>
+      <Attribute name="nom" type="VARCHAR" key="false" length="255" nullable="false"/>
+      <Attribute name="type" type="VARCHAR" key="false" length="255" nullable="false" default="'hopital'"/>
+      <Attribute name="code_agrement" type="VARCHAR" key="false" length="255" nullable="false" unique="true"/>
+      <Attribute name="directeur" type="VARCHAR" key="false" length="255" nullable="false"/>
+      <Attribute name="telephone" type="VARCHAR" key="false" length="40" nullable="false" unique="true"/>
+      <Attribute name="email" type="VARCHAR" key="false" length="255" nullable="false" unique="true"/>
+      <Attribute name="region" type="VARCHAR" key="false" length="120" nullable="false"/>
+      <Attribute name="departement" type="VARCHAR" key="false" length="120" nullable="true"/>
+      <Attribute name="ville" type="VARCHAR" key="false" length="120" nullable="false"/>
+      <Attribute name="commune" type="VARCHAR" key="false" length="120" nullable="true"/>
+      <Attribute name="quartier" type="VARCHAR" key="false" length="120" nullable="true"/>
+      <Attribute name="status" type="VARCHAR" key="false" length="30" nullable="false" default="'actif'"/>
+      <Attribute name="created_at" type="TIMESTAMP" key="false" nullable="false"/>
+      <Attribute name="updated_at" type="TIMESTAMP" key="false" nullable="false"/>
+    </Entity>
+
+    <!-- TABLE 9: BIRTH_DECLARATIONS -->
+    <Entity name="BIRTH_DECLARATIONS" x="1000" y="300">
+      <Key>id</Key>
+      <Attribute name="id" type="INTEGER" key="true" length="20" nullable="false" autoincrement="true"/>
+      <Attribute name="user_id" type="INTEGER" key="false" length="20" nullable="false"/>
+      <Attribute name="dossier_number" type="VARCHAR" key="false" length="255" nullable="true" unique="true"/>
+      <Attribute name="mother_full_name" type="VARCHAR" key="false" length="255" nullable="false"/>
+      <Attribute name="mother_cni_number" type="VARCHAR" key="false" length="30" nullable="false"/>
+      <Attribute name="child_sex" type="ENUM" key="false" nullable="false"/>
+      <Attribute name="child_weight_kg" type="DECIMAL" key="false" length="4,1" nullable="true"/>
+      <Attribute name="delivery_type" type="VARCHAR" key="false" length="30" nullable="false" default="'normal'"/>
+      <Attribute name="birth_date" type="DATE" key="false" nullable="false"/>
+      <Attribute name="birth_time" type="VARCHAR" key="false" length="5" nullable="false"/>
+      <Attribute name="doctor_name" type="VARCHAR" key="false" length="255" nullable="false"/>
+      <Attribute name="department" type="VARCHAR" key="false" length="120" nullable="true"/>
+      <Attribute name="certificate_path" type="VARCHAR" key="false" length="255" nullable="true"/>
+      <Attribute name="status" type="VARCHAR" key="false" length="30" nullable="false" default="'draft'"/>
+      <Attribute name="rejection_reason" type="VARCHAR" key="false" length="255" nullable="true"/>
+      <Attribute name="transmitted_at" type="TIMESTAMP" key="false" nullable="true"/>
+      <Attribute name="validated_at" type="TIMESTAMP" key="false" nullable="true"/>
+      <Attribute name="created_at" type="TIMESTAMP" key="false" nullable="false"/>
+      <Attribute name="updated_at" type="TIMESTAMP" key="false" nullable="false"/>
+    </Entity>
+
+    <!-- TABLE 10: PUBLICATIONS -->
+    <Entity name="PUBLICATIONS" x="1000" y="550">
+      <Key>id</Key>
+      <Attribute name="id" type="INTEGER" key="true" length="20" nullable="false" autoincrement="true"/>
+      <Attribute name="centre_id" type="INTEGER" key="false" length="20" nullable="true"/>
+      <Attribute name="acte_number" type="VARCHAR" key="false" length="80" nullable="false"/>
+      <Attribute name="child_full_name" type="VARCHAR" key="false" length="190" nullable="false"/>
+      <Attribute name="birth_date" type="DATE" key="false" nullable="true"/>
+      <Attribute name="status" type="VARCHAR" key="false" length="20" nullable="false" default="'published'"/>
+      <Attribute name="published_at" type="TIMESTAMP" key="false" nullable="true"/>
+      <Attribute name="pdf_path" type="VARCHAR" key="false" length="255" nullable="true"/>
+      <Attribute name="created_at" type="TIMESTAMP" key="false" nullable="false"/>
+      <Attribute name="updated_at" type="TIMESTAMP" key="false" nullable="false"/>
+    </Entity>
+
+    <!-- TABLE 11: DEMANDE_STATUS_HISTORIES -->
+    <Entity name="DEMANDE_STATUS_HISTORIES" x="700" y="800">
+      <Key>id</Key>
+      <Attribute name="id" type="INTEGER" key="true" length="20" nullable="false" autoincrement="true"/>
+      <Attribute name="demande_id" type="INTEGER" key="false" length="20" nullable="false"/>
+      <Attribute name="changed_by_user_id" type="INTEGER" key="false" length="20" nullable="true"/>
+      <Attribute name="status" type="VARCHAR" key="false" length="30" nullable="false"/>
+      <Attribute name="comment" type="TEXT" key="false" nullable="true"/>
+      <Attribute name="created_at" type="TIMESTAMP" key="false" nullable="false"/>
+      <Attribute name="updated_at" type="TIMESTAMP" key="false" nullable="false"/>
+    </Entity>
+
+  </DataBase>
+
+  <!-- ================================ -->
+  <!-- ASSOCIATIONS / RELATIONS (MCD)  -->
+  <!-- ================================ -->
+
+  <Relations>
+    <!-- UTILISATEURS → SESSIONS (1:n) -->
+    <Relation name="user_sessions" entity1="UTILISATEURS" entity2="SESSIONS" cardinality1="1" cardinality2="n" type="OneToMany">
+      <ForeignKey table="SESSIONS" column="user_id" references="UTILISATEURS.id" onDelete="CASCADE"/>
+    </Relation>
+
+    <!-- UTILISATEURS → CENTRES (1:n) -->
+    <Relation name="user_centres" entity1="UTILISATEURS" entity2="CENTRES" cardinality1="1" cardinality2="n" type="OneToMany">
+      <ForeignKey table="CENTRES" column="user_id" references="UTILISATEURS.id" onDelete="SET NULL"/>
+    </Relation>
+
+    <!-- UTILISATEURS → DEMANDES (1:n) -->
+    <Relation name="user_demandes" entity1="UTILISATEURS" entity2="DEMANDES" cardinality1="1" cardinality2="n" type="OneToMany">
+      <ForeignKey table="DEMANDES" column="user_id" references="UTILISATEURS.id" onDelete="CASCADE"/>
+    </Relation>
+
+    <!-- UTILISATEURS → LOG_ACTIVITIES (1:n) -->
+    <Relation name="user_logs" entity1="UTILISATEURS" entity2="LOG_ACTIVITIES" cardinality1="1" cardinality2="n" type="OneToMany">
+      <ForeignKey table="LOG_ACTIVITIES" column="user_id" references="UTILISATEURS.id" onDelete="CASCADE"/>
+    </Relation>
+
+    <!-- UTILISATEURS → SECURITY_ALERTS (1:n) -->
+    <Relation name="user_alerts" entity1="UTILISATEURS" entity2="SECURITY_ALERTS" cardinality1="1" cardinality2="n" type="OneToMany">
+      <ForeignKey table="SECURITY_ALERTS" column="user_id" references="UTILISATEURS.id" onDelete="CASCADE"/>
+    </Relation>
+
+    <!-- UTILISATEURS → CENTRE_SANTES (1:n) -->
+    <Relation name="user_centre_santes" entity1="UTILISATEURS" entity2="CENTRE_SANTES" cardinality1="1" cardinality2="n" type="OneToMany">
+      <ForeignKey table="CENTRE_SANTES" column="user_id" references="UTILISATEURS.id" onDelete="SET NULL"/>
+    </Relation>
+
+    <!-- UTILISATEURS → BIRTH_DECLARATIONS (1:n) -->
+    <Relation name="user_birth_declarations" entity1="UTILISATEURS" entity2="BIRTH_DECLARATIONS" cardinality1="1" cardinality2="n" type="OneToMany">
+      <ForeignKey table="BIRTH_DECLARATIONS" column="user_id" references="UTILISATEURS.id" onDelete="CASCADE"/>
+    </Relation>
+
+    <!-- CENTRES → CENTRES (Self-join, 1:n - pour centres primaires/secondaires) -->
+    <Relation name="primary_secondary_centres" entity1="CENTRES" entity2="CENTRES" cardinality1="1" cardinality2="n" type="OneToMany">
+      <ForeignKey table="CENTRES" column="primary_center_id" references="CENTRES.id" onDelete="SET NULL"/>
+    </Relation>
+
+    <!-- CENTRES → ACTES (1:n) -->
+    <Relation name="centre_actes" entity1="CENTRES" entity2="ACTES" cardinality1="1" cardinality2="n" type="OneToMany">
+      <ForeignKey table="ACTES" column="centre_id" references="CENTRES.id" onDelete="CASCADE"/>
+    </Relation>
+
+    <!-- CENTRES → DEMANDES (1:n) -->
+    <Relation name="centre_demandes" entity1="CENTRES" entity2="DEMANDES" cardinality1="1" cardinality2="n" type="OneToMany">
+      <ForeignKey table="DEMANDES" column="centre_id" references="CENTRES.id" onDelete="SET NULL"/>
+    </Relation>
+
+    <!-- CENTRES → PUBLICATIONS (1:n) -->
+    <Relation name="centre_publications" entity1="CENTRES" entity2="PUBLICATIONS" cardinality1="1" cardinality2="n" type="OneToMany">
+      <ForeignKey table="PUBLICATIONS" column="centre_id" references="CENTRES.id" onDelete="SET NULL"/>
+    </Relation>
+
+    <!-- ACTES → DEMANDES (1:n) -->
+    <Relation name="acte_demandes" entity1="ACTES" entity2="DEMANDES" cardinality1="1" cardinality2="n" type="OneToMany">
+      <ForeignKey table="DEMANDES" column="acte_id" references="ACTES.id" onDelete="SET NULL"/>
+    </Relation>
+
+    <!-- DEMANDES → DEMANDE_STATUS_HISTORIES (1:n) -->
+    <Relation name="demande_histories" entity1="DEMANDES" entity2="DEMANDE_STATUS_HISTORIES" cardinality1="1" cardinality2="n" type="OneToMany">
+      <ForeignKey table="DEMANDE_STATUS_HISTORIES" column="demande_id" references="DEMANDES.id" onDelete="CASCADE"/>
+    </Relation>
+
+  </Relations>
+
+</Project>

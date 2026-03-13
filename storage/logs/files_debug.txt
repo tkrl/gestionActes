@@ -1,0 +1,1358 @@
+2026-03-11T20:20:32+00:00 Array
+(
+    [acte_mariage_certifie] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [declaration_naissance_medecin] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [declaration_naissance_enfant] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_pere_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_mere_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_temoin1_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_temoin2_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [reconnaissance_paternite_certifie] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2026-03-11T22:24:05+00:00 Array
+(
+    [acte_mariage_certifie] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [declaration_naissance_medecin] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [declaration_naissance_enfant] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_pere_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_mere_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_temoin1_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_temoin2_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [reconnaissance_paternite_certifie] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2026-03-11T22:24:38+00:00 Array
+(
+    [acte_mariage_certifie] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [declaration_naissance_medecin] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [declaration_naissance_enfant] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_pere_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_mere_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_temoin1_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_temoin2_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [reconnaissance_paternite_certifie] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2026-03-11T22:25:02+00:00 Array
+(
+    [acte_mariage_certifie] => Array
+        (
+            [name] => cahier_des_charges_bts_connect_cm (1).pdf
+            [full_path] => cahier_des_charges_bts_connect_cm (1).pdf
+            [type] => application/pdf
+            [tmp_name] => /tmp/php14eoiropc6ra95zYoO0
+            [error] => 0
+            [size] => 31088
+        )
+
+    [declaration_naissance_medecin] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [declaration_naissance_enfant] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_pere_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_mere_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_temoin1_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_temoin2_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [reconnaissance_paternite_certifie] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2026-03-11T22:26:35+00:00 Array
+(
+    [acte_mariage_certifie] => Array
+        (
+            [name] => cahier_des_charges_bts_connect_cm (1).pdf
+            [full_path] => cahier_des_charges_bts_connect_cm (1).pdf
+            [type] => application/pdf
+            [tmp_name] => /tmp/phpbg40rskpqfho82Lxd6i
+            [error] => 0
+            [size] => 31088
+        )
+
+    [declaration_naissance_medecin] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [declaration_naissance_enfant] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_pere_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_mere_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_temoin1_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_temoin2_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [reconnaissance_paternite_certifie] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2026-03-11T22:32:21+00:00 Array
+(
+    [acte_mariage_certifie] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [declaration_naissance_medecin] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [declaration_naissance_enfant] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_pere_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_mere_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_temoin1_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_temoin2_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [reconnaissance_paternite_certifie] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2026-03-12T09:39:00+00:00 Array
+(
+    [acte_mariage_certifie] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [declaration_naissance_medecin] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [declaration_naissance_enfant] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_pere_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_mere_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_temoin1_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_temoin2_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [reconnaissance_paternite_certifie] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2026-03-12T09:41:29+00:00 Array
+(
+    [acte_mariage_certifie] => Array
+        (
+            [name] => TD MOO master.pdf
+            [full_path] => TD MOO master.pdf
+            [type] => application/pdf
+            [tmp_name] => /tmp/phpe9q5c8fo3b0u4SnImIF
+            [error] => 0
+            [size] => 432485
+        )
+
+    [declaration_naissance_medecin] => Array
+        (
+            [name] => CamScanner 24-02-2026 18.05.pdf
+            [full_path] => CamScanner 24-02-2026 18.05.pdf
+            [type] => application/pdf
+            [tmp_name] => /tmp/phpggl7sp6lvcfrasVtsam
+            [error] => 0
+            [size] => 735431
+        )
+
+    [declaration_naissance_enfant] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_pere_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_mere_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_temoin1_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_temoin2_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [reconnaissance_paternite_certifie] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2026-03-12T10:49:22+00:00 Array
+(
+    [acte_mariage_certifie] => Array
+        (
+            [name] => TD MOO master.pdf
+            [full_path] => TD MOO master.pdf
+            [type] => application/pdf
+            [tmp_name] => /tmp/php09vuugtgr3or06mfQX8
+            [error] => 0
+            [size] => 432485
+        )
+
+    [declaration_naissance_medecin] => Array
+        (
+            [name] => CamScanner 24-02-2026 18.05.pdf
+            [full_path] => CamScanner 24-02-2026 18.05.pdf
+            [type] => application/pdf
+            [tmp_name] => /tmp/php0pj3b57gpr8gcDhVpuj
+            [error] => 0
+            [size] => 735431
+        )
+
+    [declaration_naissance_enfant] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_pere_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_mere_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_temoin1_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [cni_temoin2_certifie_celib] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [reconnaissance_paternite_certifie] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2026-03-12T10:50:43+00:00 Array
+(
+    [pdf_1] => Array
+        (
+            [name] => FICHE DE TRAVAUX DIRIGES N°2_RO_GL4_25-26.pdf
+            [full_path] => FICHE DE TRAVAUX DIRIGES N°2_RO_GL4_25-26.pdf
+            [type] => application/pdf
+            [tmp_name] => /tmp/phptrf599fgmste40x0Dzx
+            [error] => 0
+            [size] => 691890
+        )
+
+    [pdf_2] => Array
+        (
+            [name] => FICHE DE TRAVAUX DIRIGES N°2_RO_GL4_25-26.pdf
+            [full_path] => FICHE DE TRAVAUX DIRIGES N°2_RO_GL4_25-26.pdf
+            [type] => application/pdf
+            [tmp_name] => /tmp/phpo8qf2m2f588af8Vvwvu
+            [error] => 0
+            [size] => 691890
+        )
+
+    [pdf_3] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_4] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_5] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_6] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_7] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_8] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2026-03-12T10:53:24+00:00 Array
+(
+    [pdf_1] => Array
+        (
+            [name] => FICHE DE TRAVAUX DIRIGES N°2_RO_GL4_25-26.pdf
+            [full_path] => FICHE DE TRAVAUX DIRIGES N°2_RO_GL4_25-26.pdf
+            [type] => application/pdf
+            [tmp_name] => /tmp/phpkrf1gih3q2fi90uWhum
+            [error] => 0
+            [size] => 691890
+        )
+
+    [pdf_2] => Array
+        (
+            [name] => FICHE DE TRAVAUX DIRIGES N°2_RO_GL4_25-26.pdf
+            [full_path] => FICHE DE TRAVAUX DIRIGES N°2_RO_GL4_25-26.pdf
+            [type] => application/pdf
+            [tmp_name] => /tmp/phpctg9fmhg7q610X3AmAm
+            [error] => 0
+            [size] => 691890
+        )
+
+    [pdf_3] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_4] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_5] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_6] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_7] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_8] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2026-03-12T11:00:19+00:00 Array
+(
+    [pdf_1] => Array
+        (
+            [name] => FICHE DE TRAVAUX DIRIGES N°2_RO_GL4_25-26.pdf
+            [full_path] => FICHE DE TRAVAUX DIRIGES N°2_RO_GL4_25-26.pdf
+            [type] => application/pdf
+            [tmp_name] => /tmp/phpvd7unjhj8a2geDZHi0m
+            [error] => 0
+            [size] => 691890
+        )
+
+    [pdf_2] => Array
+        (
+            [name] => FICHE DE TRAVAUX DIRIGES N°2_RO_GL4_25-26.pdf
+            [full_path] => FICHE DE TRAVAUX DIRIGES N°2_RO_GL4_25-26.pdf
+            [type] => application/pdf
+            [tmp_name] => /tmp/php6dgk2s9j03l163dMYQj
+            [error] => 0
+            [size] => 691890
+        )
+
+    [pdf_3] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_4] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_5] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_6] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_7] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_8] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2026-03-12T14:39:59+00:00 Array
+(
+    [pdf_1] => Array
+        (
+            [name] => PE-20260210-104575 (1).pdf
+            [full_path] => PE-20260210-104575 (1).pdf
+            [type] => application/pdf
+            [tmp_name] => /tmp/php70f5jc7m7o2laaOMr2C
+            [error] => 0
+            [size] => 304916
+        )
+
+    [pdf_2] => Array
+        (
+            [name] => TD MOO master (1).pdf
+            [full_path] => TD MOO master (1).pdf
+            [type] => application/pdf
+            [tmp_name] => /tmp/phpdc4tvp5j1k60aPgrI75
+            [error] => 0
+            [size] => 432485
+        )
+
+    [pdf_3] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_4] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_5] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_6] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_7] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_8] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2026-03-12T14:45:02+00:00 Array
+(
+    [pdf_1] => Array
+        (
+            [name] => PE-20260210-104575 (1).pdf
+            [full_path] => PE-20260210-104575 (1).pdf
+            [type] => application/pdf
+            [tmp_name] => /tmp/phprpvhkh4li12485jX3ut
+            [error] => 0
+            [size] => 304916
+        )
+
+    [pdf_2] => Array
+        (
+            [name] => TD MOO master (1).pdf
+            [full_path] => TD MOO master (1).pdf
+            [type] => application/pdf
+            [tmp_name] => /tmp/php2hr6omk41pfk7ohsNAm
+            [error] => 0
+            [size] => 432485
+        )
+
+    [pdf_3] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_4] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_5] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_6] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_7] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_8] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2026-03-12T14:50:08+00:00 Array
+(
+    [pdf_1] => Array
+        (
+            [name] => PE-20260210-104575 (1).pdf
+            [full_path] => PE-20260210-104575 (1).pdf
+            [type] => application/pdf
+            [tmp_name] => /tmp/php1su1c41nuqo15MZRkfo
+            [error] => 0
+            [size] => 304916
+        )
+
+    [pdf_2] => Array
+        (
+            [name] => TD MOO master (1).pdf
+            [full_path] => TD MOO master (1).pdf
+            [type] => application/pdf
+            [tmp_name] => /tmp/php118o7bj8ufdp0T90syn
+            [error] => 0
+            [size] => 432485
+        )
+
+    [pdf_3] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_4] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_5] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_6] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_7] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_8] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2026-03-12T14:59:08+00:00 Array
+(
+    [pdf_1] => Array
+        (
+            [name] => PE-20260210-104575 (1).pdf
+            [full_path] => PE-20260210-104575 (1).pdf
+            [type] => application/pdf
+            [tmp_name] => /tmp/phpd6oe5pg16nlgaqbhkWo
+            [error] => 0
+            [size] => 304916
+        )
+
+    [pdf_2] => Array
+        (
+            [name] => TD MOO master (1).pdf
+            [full_path] => TD MOO master (1).pdf
+            [type] => application/pdf
+            [tmp_name] => /tmp/php429mq9bd15es6cEbyMR
+            [error] => 0
+            [size] => 432485
+        )
+
+    [pdf_3] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_4] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_5] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_6] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_7] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [pdf_8] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+2026-03-12T15:47:12+00:00 Array
+(
+    [justificatif] => Array
+        (
+            [name] => TD MOO master.pdf
+            [full_path] => TD MOO master.pdf
+            [type] => application/pdf
+            [tmp_name] => /tmp/php9lmii7kge5k8aI4rqTi
+            [error] => 0
+            [size] => 432485
+        )
+
+)
+

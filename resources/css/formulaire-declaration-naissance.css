@@ -1,0 +1,213 @@
+/* ==========================================================================
+   Formulaire Déclaration de Naissance - CSS séparé
+   Fichier : public/assets/css/formulaire-declaration-naissance.css
+   ========================================================================== */
+
+:root{
+  --primary: #135bec;
+  --bg-light: #f6f6f8;
+
+  --text: #0d121b;
+  --muted: #4c669a;
+
+  --border: #e7ebf3;
+  --border-strong: #cfd7e7;
+}
+
+body{
+  font-family: "Public Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg-light);
+  color: var(--text);
+}
+
+.material-symbols-outlined{
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+/* Utilities */
+.fw-black{ font-weight: 900; }
+.tiny{ font-size: .75rem; }
+
+/* Header */
+.topnav{
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.navlink{
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  transition: color .15s ease, border-color .15s ease;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+}
+
+.navlink:hover{ color: var(--primary); }
+.navlink.active{
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  font-weight: 800;
+}
+
+.btn-icon{
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #e7ebf3;
+  border: 1px solid rgba(15,23,42,.06);
+  display: grid;
+  place-items: center;
+}
+
+.btn-icon .material-symbols-outlined{
+  font-size: 22px;
+}
+
+.avatar{
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #e9ecef;
+  border: 2px solid rgba(19,91,236,.18);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 10px rgba(15,23,42,.08);
+}
+
+.avatar-initials{
+  font-size: 12px;
+  font-weight: 900;
+  color: rgba(15,23,42,.75);
+}
+
+/* Container */
+.form-container{
+  max-width: 1000px;
+}
+
+/* Progress card */
+.progress-card{
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 2px 16px rgba(15,23,42,.06);
+}
+
+.progress{
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border-strong);
+}
+
+.progress-bar{
+  background: var(--primary);
+  border-radius: 999px;
+}
+
+/* Sections */
+.section-card{
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(15,23,42,.06);
+}
+
+.section-head{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  background: rgba(19,91,236,.06);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-head .material-symbols-outlined{
+  font-size: 22px;
+}
+
+/* Segmented control */
+.segmented{
+  display: flex;
+  gap: 6px;
+  background: rgba(15,23,42,.05);
+  border-radius: 12px;
+  padding: 6px;
+}
+
+.segmented-btn{
+  flex: 1;
+  border: 0;
+  background: transparent;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-weight: 800;
+  color: var(--muted);
+  transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+}
+
+.segmented-btn.active{
+  background: #fff;
+  color: var(--primary);
+  box-shadow: 0 2px 10px rgba(15,23,42,.10);
+}
+
+/* Dropzone */
+.dropzone{
+  border: 2px dashed var(--border-strong);
+  border-radius: 18px;
+  background: rgba(255,255,255,.55);
+  padding: 28px;
+  text-align: center;
+  transition: border-color .15s ease, background .15s ease;
+  cursor: pointer;
+  outline: none;
+}
+
+.dropzone:hover{
+  background: rgba(255,255,255,.75);
+}
+
+.dropzone.dragover{
+  border-color: var(--primary);
+  background: rgba(19,91,236,.06);
+}
+
+.dropzone-icon{
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: rgba(19,91,236,.10);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 10px auto;
+}
+
+.dropzone-icon .material-symbols-outlined{
+  font-size: 30px;
+}
+
+/* Tip box */
+.tip-box{
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(13,110,253,.08);
+  border: 1px solid rgba(13,110,253,.16);
+}
+
+/* Status bar */
+.statusbar{
+  position: sticky;
+  bottom: 0;
+}
+
+.status-dot{
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #22c55e;
+  display: inline-block;
+}

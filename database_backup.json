@@ -1,0 +1,86 @@
+{
+    "centre_santes": [],
+    "users": [],
+    "centres": [],
+    "demandes": [],
+    "actes": [],
+    "log_activities": [],
+    "security_alerts": [],
+    "migrations": [
+        {
+            "id": 1,
+            "migration": "0001_01_01_000000_create_users_table",
+            "batch": 1
+        },
+        {
+            "id": 2,
+            "migration": "0001_01_01_000001_create_cache_table",
+            "batch": 1
+        },
+        {
+            "id": 3,
+            "migration": "0001_01_01_000002_create_jobs_table",
+            "batch": 1
+        },
+        {
+            "id": 4,
+            "migration": "2025_12_13_214803_create_centres_table",
+            "batch": 1
+        },
+        {
+            "id": 5,
+            "migration": "2025_12_21_135011_add_is_blocked_to_users_table",
+            "batch": 1
+        },
+        {
+            "id": 6,
+            "migration": "2026_01_05_212106_add_unique_constraint_to_phone_in_users_table",
+            "batch": 1
+        },
+        {
+            "id": 7,
+            "migration": "2026_01_05_212156_add_is_blocked_to_users_table",
+            "batch": 1
+        },
+        {
+            "id": 8,
+            "migration": "2026_01_14_135856_create_log_activities_table",
+            "batch": 1
+        },
+        {
+            "id": 9,
+            "migration": "2026_01_14_140815_create_actes_table",
+            "batch": 1
+        },
+        {
+            "id": 10,
+            "migration": "2026_01_14_140912_create_demandes_table",
+            "batch": 1
+        },
+        {
+            "id": 11,
+            "migration": "2026_01_14_140934_create_security_alerts_table",
+            "batch": 1
+        },
+        {
+            "id": 12,
+            "migration": "2026_01_14_141417_add_status_to_centres_table",
+            "batch": 1
+        },
+        {
+            "id": 13,
+            "migration": "2026_01_18_150000_create_centre_santes_table",
+            "batch": 1
+        },
+        {
+            "id": 14,
+            "migration": "2026_01_18_160000_add_sante_role_to_users_table",
+            "batch": 1
+        },
+        {
+            "id": 15,
+            "migration": "2026_01_20_100000_add_departement_commune_to_centre_santes_table",
+            "batch": 1
+        }
+    ]
+}

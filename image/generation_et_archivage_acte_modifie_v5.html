@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Génération et Archivage Acte - État Civil Numérique</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;family=Caveat:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "primary-dark": "#0e4bce",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "paper": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"],
+                        "handwriting": ["Caveat", "cursive"],
+                        "serif": ["Times New Roman", "serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                    boxShadow: {
+                        'paper': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06), 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-white h-screen overflow-hidden flex">
+<!-- Sidebar -->
+<aside class="w-64 bg-white dark:bg-[#1a202c] border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between h-full shrink-0 z-20 hidden lg:flex">
+<div class="flex flex-col h-full p-4">
+<div class="flex flex-col mb-8 px-2">
+<div class="flex items-center gap-2 mb-1">
+<svg class="w-8 h-8 rounded-sm" viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg" aria-label="Drapeau du Cameroun" role="img">
+  <rect width="1" height="2" x="0" y="0" fill="#007A5E"/>
+  <rect width="1" height="2" x="1" y="0" fill="#CE1126"/>
+  <rect width="1" height="2" x="2" y="0" fill="#FCD116"/>
+  <path d="M1.5 0.35 L1.62 0.72 L2.01 0.72 L1.69 0.94 L1.81 1.31 L1.5 1.09 L1.19 1.31 L1.31 0.94 L0.99 0.72 L1.38 0.72 Z" fill="#FCD116"/>
+</svg>
+<h1 class="text-slate-900 dark:text-white text-base font-bold leading-normal">État Civil Numérique</h1>
+</div>
+<p class="text-primary text-xs font-semibold uppercase tracking-wider pl-10">République du Cameroun</p>
+</div>
+<div class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary">dashboard</span>
+<p class="text-sm font-medium">Tableau de bord</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">description</span>
+<p class="text-sm font-medium">Actes d'état civil</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary">book</span>
+<p class="text-sm font-medium">Registres</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary">folder</span>
+<p class="text-sm font-medium">Archives</p>
+</a>
+</div>
+<div class="mt-auto border-t border-slate-100 dark:border-slate-800 pt-4">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary">settings</span>
+<p class="text-sm font-medium">Paramètres</p>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<!-- Top Navigation (Breadcrumbs & User) -->
+<header class="h-16 bg-white dark:bg-[#1a202c] border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-6 shrink-0 z-10">
+<div class="flex items-center gap-2">
+<!-- Mobile Menu Button -->
+<button class="lg:hidden text-slate-500 hover:text-primary mr-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<!-- Breadcrumbs -->
+<div class="flex items-center text-sm">
+<a class="text-slate-500 hover:text-primary font-medium" href="#">Accueil</a>
+<span class="text-slate-400 mx-2">/</span>
+<a class="text-slate-500 hover:text-primary font-medium" href="#">Actes de naissance</a>
+<span class="text-slate-400 mx-2">/</span>
+<span class="text-primary font-medium">Génération</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-[#1a202c]"></span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-slate-200 dark:border-slate-700">
+<div class="text-right hidden md:block">
+<p class="text-sm font-medium text-slate-900 dark:text-white">Admin Mairie</p>
+<p class="text-xs text-slate-500">Yaoundé I</p>
+</div>
+<div class="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
+                        AM
+                    </div>
+</div>
+</div>
+</header>
+<!-- Scrollable Content Area -->
+<div class="flex-1 overflow-y-auto p-4 lg:p-8 scroll-smooth">
+<div class="max-w-[1600px] mx-auto">
+<!-- Page Heading -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+<div>
+<h2 class="text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Génération et Archivage</h2>
+<p class="text-slate-500 mt-1">Dossier N° AN-2024-8392 • Mairie de Yaoundé I</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+                            Prêt à générer
+                        </span>
+</div>
+</div>
+<!-- Main Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Controls & Data -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<!-- Data Summary Card -->
+<div class="bg-white dark:bg-[#1a202c] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/50">
+<h3 class="font-semibold text-slate-800 dark:text-slate-200">Vérification des données</h3>
+<button class="text-primary text-sm font-medium hover:underline">Modifier</button>
+</div>
+<div class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6">
+<div class="flex flex-col gap-1">
+<p class="text-slate-400 text-xs uppercase tracking-wider font-semibold">Nom de l'enfant</p>
+<p class="text-slate-900 dark:text-white font-medium">Jean Biya</p>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-slate-400 text-xs uppercase tracking-wider font-semibold">Date de naissance</p>
+<p class="text-slate-900 dark:text-white font-medium">12 Janvier 2024</p>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-slate-400 text-xs uppercase tracking-wider font-semibold">Lieu de naissance</p>
+<p class="text-slate-900 dark:text-white font-medium">Maternité Centrale</p>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-slate-400 text-xs uppercase tracking-wider font-semibold">Sexe</p>
+<p class="text-slate-900 dark:text-white font-medium">Masculin</p>
+</div>
+<div class="flex flex-col gap-1 border-t border-slate-100 dark:border-slate-700 pt-4 sm:col-span-2">
+<p class="text-slate-400 text-xs uppercase tracking-wider font-semibold">Filiation</p>
+<p class="text-slate-900 dark:text-white font-medium">Fils de <span class="font-bold">Paul Biya</span> et de <span class="font-bold">Marie Atangana</span></p>
+</div>
+</div>
+</div>
+<!-- Signatory & Action Card -->
+<div class="bg-white dark:bg-[#1a202c] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden p-6 flex flex-col gap-6">
+<label class="flex flex-col gap-2">
+<span class="text-slate-700 dark:text-slate-300 font-medium text-sm">Autorité émettrice</span>
+<div class="relative">
+<select class="w-full appearance-none rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-4 py-3 text-slate-900 dark:text-white focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary text-sm font-medium">
+<option selected="" value="maire">Le Maire - M. Luc MESSI ATANGANA</option>
+<option value="adjoint1">1er Adjoint - Mme. Jeanne DUPONT</option>
+<option value="officier">Officier d'État Civil - M. Pierre KAMGA</option>
+</select>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</span>
+</div>
+</label>
+<div class="h-px bg-slate-100 dark:bg-slate-700 w-full"></div>
+<div class="flex flex-col gap-3">
+<button class="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white rounded-lg py-3.5 px-4 font-semibold transition-all shadow-md hover:shadow-lg active:scale-[0.98]">
+<span class="material-symbols-outlined">print</span>
+                                    Générer l'Acte (PDF)
+                                </button>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 rounded-lg py-3 px-4 font-medium transition-colors">
+<span class="material-symbols-outlined text-[20px]">archive</span>
+                                        Archiver
+                                    </button>
+<button class="flex items-center justify-center gap-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 rounded-lg py-3 px-4 font-medium transition-colors">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+                                        Aperçu
+                                    </button>
+</div>
+</div>
+
+</div>
+</div>
+<!-- Right Column: PDF Preview -->
+<div class="lg:col-span-7 flex flex-col items-center">
+<!-- Toolbar -->
+<div class="w-full flex justify-between items-center mb-4 px-2">
+<p class="text-sm font-semibold text-slate-500 uppercase tracking-wide">Aperçu du document</p>
+<div class="flex items-center gap-2 bg-white dark:bg-[#1a202c] rounded-lg border border-slate-200 dark:border-slate-700 p-1 shadow-sm">
+<button class="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded text-slate-500" title="Zoom Out">
+<span class="material-symbols-outlined text-[20px]">remove</span>
+</button>
+<span class="text-xs font-medium text-slate-600 dark:text-slate-400 px-1">100%</span>
+<button class="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded text-slate-500" title="Zoom In">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+<div class="w-px h-4 bg-slate-300 dark:bg-slate-600 mx-1"></div>
+<button class="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded text-slate-500" title="Full Screen">
+<span class="material-symbols-outlined text-[20px]">fullscreen</span>
+</button>
+</div>
+</div>
+<!-- Aperçu (Copie d'acte - EXACT, via iframe) -->
+<div class="w-full max-w-[1100px] mx-auto bg-white text-black shadow-paper rounded-sm border border-slate-200 overflow-hidden p-2">
+  <iframe id="acteFrame"
+          title="Aperçu copie d'acte"
+          class="w-full rounded-sm"
+          style="height: 1000px; border: 0; background: white; overflow: hidden; display:block;"
+          loading="lazy" scrolling="no"></iframe>
+</div>
+<script>
+  (function(){
+    const src = `<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Copie d'acte de naissance</title>
+<style>
+/* Print setup */
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+
+    body{
+      margin:0;
+      background:#f2f2f2;
+      font-family: Arial, Helvetica, sans-serif;
+      color:#000;
+    }
+
+    /* Page container (A4) */
+    .page{
+      width: 210mm;
+      min-height: 297mm;
+      margin: 10px auto;
+      background:#fff;
+      padding: 12mm;
+      position: relative;
+      overflow: visible;
+      box-shadow: 0 10px 30px rgba(0,0,0,.12);
+    }
+
+    /* Watermark "COPIE" (kept like the PDF) */
+    .page::before{
+      content:"COPIE";
+      position:absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%) rotate(-35deg);
+      font-size: 110px;
+      font-weight: 800;
+      letter-spacing: 8px;
+      color:#000;
+      opacity: .18;
+      pointer-events:none;
+      white-space: nowrap;
+    }
+
+    /* Header */
+    .top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 4mm;
+      margin-bottom: 5mm;
+      position: relative;
+      z-index: 2;
+    }
+    .col{
+      width: 65mm; /* colonne gauche/droite */
+      text-align:center;
+    }
+    .col .country{
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .col .motto{
+      font-size: 10px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .col .big{
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+    .dotline{
+      border-bottom: 2px dotted #000;
+      height: 0;
+      margin: 3px 0 4px;
+    }
+    .mid-space{
+      width: 22mm; /* espace réservé au logo (VIDE) */
+      height: 24mm;
+      flex: 0 0 24mm;
+    }
+
+    /* Center headline */
+    .center-title{
+      text-align:center;
+      font-size: 13px;
+      font-weight: 800;
+      margin: 2mm 0 1mm;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Lines with dotted fill */
+    .line{
+      display:flex;
+      align-items:flex-end;
+      gap: 6px;
+      font-size: 12px;
+      position: relative;
+      z-index: 2;
+    }
+    .line .label{
+      white-space: nowrap;
+      font-weight: 700;
+    }
+    .line .label.light{
+      font-weight: 600;
+    }
+    .line .fill{
+      flex:1;
+      border-bottom: 2px dotted #000;
+      height: 0;
+      transform: translateY(-2px);
+    }
+
+    .subtext{
+      font-size: 10px;
+      margin: 2px 0 6px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Main title */
+    .doc-title{
+      margin-top: 5mm;
+      font-size: 28px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      position: relative;
+      z-index: 2;
+    }
+    .doc-no{
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 1mm;
+      position: relative;
+      z-index: 2;
+    }
+    .doc-no .underscores{
+      letter-spacing: 1px;
+    }
+
+    /* Fields */
+    .fields{
+      margin-top: 4mm;
+      position: relative;
+      z-index: 2;
+    }
+    .field{
+      margin: 4px 0;
+    }
+    .field .fr{
+      display:flex;
+      align-items:flex-end;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .field .fr .fill{
+      flex:1;
+      border-bottom: 2px dotted #000;
+      height: 0;
+      transform: translateY(-2px);
+    }
+    .field .en{
+      margin-top: 2px;
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    /* Notes in parentheses */
+    .note{
+      font-size: 9.5px;
+      margin-top: 2px;
+      line-height: 1.2;
+    }
+
+    /* Special lines near bottom */
+    .two-col-line{
+      display:flex;
+      align-items:flex-end;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+    }
+    .two-col-line .left{
+      display:flex;
+      align-items:flex-end;
+      gap:6px;
+      flex:1;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .two-col-line .left .fill{
+      flex:1;
+      border-bottom:2px dotted #000;
+      height:0;
+      transform: translateY(-2px);
+    }
+    .two-col-line .right{
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* Footer signatures */
+    .footer{
+      margin-top: 8mm;
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap: 4mm;
+      position: relative;
+      z-index: 2;
+    }
+    .footer .center{
+      flex: 1;
+      text-align:center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4mm;
+    }
+    .footer .center .fill{
+      display:inline-block;
+      width: 64mm;
+      border-bottom:2px dotted #000;
+      height:0;
+      transform: translateY(-2px);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .sign{
+      width: 58mm;
+      text-align:center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .sign .small{
+      display:block;
+      font-size: 10px;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* Better on screen */
+    @media print{
+      body{ background:#fff; }
+      .page{ margin:0; box-shadow:none; }
+    }
+
+/* Aperçu (dans iframe) : garder EXACTEMENT le même alignement, mais plus "compact" visuellement */
+html, body{ background:#fff !important; overflow:hidden !important; }
+body{ margin:0 !important; }
+.page{ margin: 0 auto !important; box-shadow:none !important; }
+/* Réduit la largeur à l'écran sans déformer l'alignement */
+.page{ }
+</style>
+</head>
+<body>
+<section class="page" aria-label="Copie d'acte de naissance">
+    <!-- Header (no logo in the middle) -->
+    <div class="top">
+      <div class="col">
+        <div class="country">REPUBLIQUE DU CAMEROUN</div>
+        <div class="motto">Paix-Travail-Patrie</div>
+
+        <div class="big">REGION</div>
+        <div class="dotline"></div>
+
+        <div class="big">DEPARTEMENT</div>
+        <div class="dotline"></div>
+
+        <div class="big">ARRONDISSEMENT</div>
+        <div class="dotline"></div>
+      </div>
+
+      <div class="mid-space" aria-hidden="true"></div>
+
+      <div class="col">
+        <div class="country">REPUBLIC OF CAMEROON</div>
+        <div class="motto">peace-work-fatherland</div>
+
+        <div class="big">REGION</div>
+        <div class="dotline"></div>
+
+        <div class="big">DIVISION</div>
+        <div class="dotline"></div>
+
+        <div class="big">SUBDIVISION</div>
+        <div class="dotline"></div>
+      </div>
+    </div>
+
+    <div class="center-title">CENTRE D’ETAT CIVIL/ <span style="font-weight:500;">CIVIL STATUS REGISTRATION</span></div>
+
+    <div class="line" style="margin-top:4px;">
+      <span class="label light">de - of</span>
+      <span class="fill" aria-hidden="true"></span>
+    </div>
+
+    <div class="subtext" style="margin-top:6px; font-weight:700;">
+      Centre d’état civil de rattachement (pour les centres secondaires)
+    </div>
+    <div class="subtext">
+      Main Civil Status Registry of attachment(for secondary civil status registry)
+    </div>
+    <div class="dotline" style="margin-top:2px;"></div>
+
+    <div class="doc-title">ACTE DE NAISSANCE/ <span style="font-weight:600;">BIRTH CERTIFICATE</span></div>
+    <div class="doc-no">
+      N° : <span class="underscores">/__________/_________________/____/__________</span>
+    </div>
+
+    <div class="fields">
+      <div class="field">
+        <div class="fr"><span>Nom de l’enfant :</span><span class="fill"></span></div>
+        <div class="en">Surname of the child</div>
+      </div>
+
+      <div class="field">
+        <div class="fr"><span>Prénoms de l’enfant :</span><span class="fill"></span></div>
+        <div class="en">Given name of the child</div>
+      </div>
+
+      <div class="field">
+        <div class="fr"><span>Né le-</span><span style="font-weight:600;">born on the</span><span class="fill"></span></div>
+      </div>
+
+      <div class="field">
+        <div class="fr"><span>A -</span><span style="font-weight:600;">At</span><span class="fill"></span></div>
+      </div>
+
+      <div class="field">
+        <div class="fr"><span>De sexe -</span><span style="font-weight:600;">sex</span><span class="fill"></span></div>
+      </div>
+
+      <div class="field">
+        <div class="fr"><span>De -</span><span style="font-weight:600;">Of</span><span class="fill"></span></div>
+      </div>
+
+      <div class="field">
+        <div class="fr"><span>Né à -</span><span style="font-weight:600;">Born at</span><span class="fill"></span></div>
+      </div>
+
+      <div class="field">
+        <div class="fr"><span>Le -</span><span style="font-weight:600;">On the</span><span class="fill"></span></div>
+      </div>
+
+      <div class="field">
+        <div class="fr"><span>Domicilié à -</span><span style="font-weight:600;">Resident at</span><span class="fill"></span></div>
+      </div>
+
+      <div class="field">
+        <div class="fr"><span>Profession -</span><span style="font-weight:600;">Occupation</span><span class="fill"></span></div>
+      </div>
+
+      <div class="field">
+        <div class="fr"><span>Nationalité -</span><span style="font-weight:600;">nationality</span><span class="fill"></span></div>
+      </div>
+
+      <div class="field">
+        <div class="fr"><span>Document de référence</span> <span style="font-weight:600;">–reference document</span><span class="fill"></span></div>
+        <div class="note">
+          (Numéro de la carte nationale d’Identité, ou références de l’acte de naissance, ou références du document prouvant la nationalité)
+        </div>
+        <div class="note">
+          (National Identity Card Number, or references of the Birth Certificate or references of the document attesting the Nationality)
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="fr"><span>Et de –</span><span style="font-weight:600;">And the</span><span class="fill"></span></div>
+      </div>
+
+      <div class="field">
+        <div class="fr"><span>Née à -</span><span style="font-weight:600;">Born at</span><span class="fill"></span></div>
+      </div>
+
+      <div class="field">
+        <div class="fr"><span>Le -</span><span style="font-weight:600;">On the</span><span class="fill"></span></div>
+      </div>
+
+      <div class="field">
+        <div class="fr"><span>Domicilié à -</span><span style="font-weight:600;">Resident at</span><span class="fill"></span></div>
+      </div>
+
+      <div class="field">
+        <div class="fr"><span>Profession -</span><span style="font-weight:600;">Occupation</span><span class="fill"></span></div>
+      </div>
+
+      <div class="field">
+        <div class="fr"><span>Nationalité -</span><span style="font-weight:600;">nationality</span><span class="fill"></span></div>
+      </div>
+
+      <div class="field">
+        <div class="fr"><span>Document de référence</span> <span style="font-weight:600;">–reference document</span><span class="fill"></span></div>
+        <div class="note">
+          (Numéro de la carte nationale d’Identité, ou références de l’acte de naissance, ou références du document prouvant la nationalité)
+        </div>
+        <div class="note">
+          (National Identity Card Number, or references of the Birth Certificate or references of the document attesting the Nationality)
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="fr"><span>Dressé le -</span><span style="font-weight:600;">Drawn up on the</span><span class="fill"></span></div>
+      </div>
+
+      <div class="field">
+        <div class="fr"><span>Sur la déclaration de –</span><span style="font-weight:600;">In accordance with the declaration of</span><span class="fill"></span></div>
+      </div>
+
+      <div class="field">
+        <div class="fr"><span style="min-width:1px;">&nbsp;</span><span class="fill"></span></div>
+      </div>
+
+      <div class="field" style="margin-top:8px;">
+        <div style="font-size:14px; font-weight:700;">
+          Lesquels ont certifié la sincérité de la présente declaration,
+        </div>
+        <div class="subtext" style="margin:2px 0 0;">
+          Who attested to the truth of this declaration,
+        </div>
+      </div>
+
+      <div class="two-col-line" style="margin-top:8px;">
+        <div class="left">
+          <span>Par Nous, -</span> <span style="font-weight:600;">By Us</span>
+          <span class="fill"></span>
+        </div>
+        <div class="right">Officier</div>
+      </div>
+      <div class="subtext" style="margin-top:2px;">
+        d’état civil – Civil Status Registrar
+      </div>
+
+      <div class="two-col-line" style="margin-top:6px;">
+        <div class="left">
+          <span>Assisté de –</span> <span style="font-weight:600;">In the presence of</span>
+          <span class="fill"></span>
+        </div>
+        <div class="right">Sécretaire</div>
+      </div>
+      <div class="subtext" style="margin-top:2px;">
+        d’état civil- Secretary
+      </div>
+
+      <div class="footer">
+        <div class="sign">
+          Le Sécretaire d’état civil
+          <span class="small">Secretary</span>
+        </div>
+
+        <div class="center">
+          Le – On the <span class="fill" aria-hidden="true"></span>
+        </div>
+
+        <div class="sign">
+          Signature de l’Officier d’état civil
+          <span class="small">Signature of Civil Status Registrar</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>`;
+    const frame = document.getElementById('acteFrame');
+    if(!frame) return;
+
+    frame.setAttribute('scrolling', 'no');
+    frame.style.overflow = 'hidden';
+
+    function fit(){
+      try {
+        const doc = frame.contentDocument || frame.contentWindow.document;
+        if(!doc) return;
+
+        // Force no scrollbars inside iframe
+        doc.documentElement.style.overflow = 'hidden';
+        doc.body.style.overflow = 'hidden';
+        doc.body.style.margin = '0';
+        doc.body.style.padding = '0';
+        doc.body.style.background = '#fff';
+
+        const page = doc.querySelector('.page') || doc.body;
+        // Remove margins that can cause horizontal cropping
+        page.style.margin = '0';
+
+        // Fit to available iframe width (no horizontal clipping, no scroll)
+        const availableW = Math.max(1, frame.clientWidth - 8); // small padding buffer
+        const pageW = page.scrollWidth || page.offsetWidth || 1;
+
+        const scale = Math.min(1, availableW / pageW);
+        const paintedW = pageW * scale;
+        const tx = Math.max(0, (availableW - paintedW) / 2);
+
+        page.style.transformOrigin = 'top left';
+        page.style.transform = `translateX(${tx}px) scale(${scale})`;
+
+        // Set iframe height to painted height
+        const rect = page.getBoundingClientRect();
+        const h = Math.ceil(rect.height) + 8; // safety
+        frame.style.height = h + 'px';
+      } catch (e) {
+        // ignore
+      }
+    }
+
+    frame.onload = function(){
+      fit();
+      // Some browsers need a second pass after fonts/layout settle
+      setTimeout(fit, 50);
+      setTimeout(fit, 150);
+    };
+
+    // Re-fit on window resize
+    window.addEventListener('resize', function(){
+      if(frame && frame.contentDocument) fit();
+    });
+
+    frame.srcdoc = src;
+  })();
+</script>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

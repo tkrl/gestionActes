@@ -1,0 +1,10 @@
+.glass-panel {
+            background: rgba(35, 47, 72, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .certificate-preview {
+            aspect-ratio: 1 / 1.414; /* A4 aspect ratio */
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
